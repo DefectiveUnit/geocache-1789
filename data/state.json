@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T17:42:26+11:00",
+  "updated": "2026-11-29T17:47:29+11:00",
   "summary": "Every lowercase 3-letter name is ruled out, as folders and as .htm pages. Uppercase is running now. Next: a themed word list, then every 3- and 4-digit number.",
   "hypotheses": [
     {
@@ -237,9 +237,9 @@
       "status": "running",
       "detail": "Runs after E10. About 35 minutes.",
       "progress": {
-        "done": 5956,
+        "done": 7446,
         "total": 10000,
-        "last": "5955"
+        "last": "7445"
       },
       "result": null
     }

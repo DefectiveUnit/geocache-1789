@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T16:28:08+11:00",
+  "updated": "2026-11-29T16:33:11+11:00",
   "summary": "Lowercase three-letter folder names are ruled out: all 17,576 returned 404. Now trying the same names as .htm pages (the site's own page style), then uppercase.",
   "hypotheses": [
     {
@@ -163,9 +163,9 @@
       "status": "running",
       "detail": "AAA → ZZZ, 5 requests/second (~1 hour). The server is case-sensitive.",
       "progress": {
-        "done": 2976,
+        "done": 4466,
         "total": 17576,
-        "last": "EKL"
+        "last": "GPT"
       },
       "result": null,
       "ext": "",

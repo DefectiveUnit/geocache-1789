@@ -2,7 +2,7 @@
 
 Shared working on the French Island step of geocache GC2YQBW ("1789").
 
-**Live page:** https://defectiveunit.github.io/geocache-1789/
+**Live page:** https://flythrough.homes/geocache-1789/
 
 The page at http://nightcaching.org/frenchisland/ contains the hidden comment:
 

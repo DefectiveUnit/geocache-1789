@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T17:13:35+11:00",
+  "updated": "2026-11-29T17:17:40+11:00",
   "summary": "Every lowercase 3-letter name is ruled out, as folders and as .htm pages. Uppercase is running now. Next: a themed word list, then every 3- and 4-digit number.",
   "hypotheses": [
     {
@@ -193,14 +193,14 @@
       "id": "E8",
       "title": "Uppercase 3-letter folder names",
       "hypothesis": "H1",
-      "status": "running",
+      "status": "done",
       "detail": "AAA → ZZZ, 5 requests/second (~1 hour). The server is case-sensitive.",
       "progress": {
-        "done": 16376,
+        "done": 17576,
         "total": 17576,
-        "last": "YFV"
+        "last": "ZZZ"
       },
-      "result": null,
+      "result": "No hits in all 17,576 combinations.",
       "ext": "",
       "alphabet": "upper"
     },
@@ -296,6 +296,10 @@
     {
       "t": "2026-11-29T16:33:45+11:00",
       "msg": "E7 (.htm) finished with no hits. Added H8–H10 and queued E9–E11."
+    },
+    {
+      "t": "2026-11-29T17:17:40+11:00",
+      "msg": "E8 finished with no hits."
     }
   ]
 }

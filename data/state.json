@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T14:30:00+11:00",
+  "updated": "2026-11-29T13:43:05+11:00",
   "summary": "The French Island page hides an HTML comment pointing to http://nightcaching.org/frenchisland/___ . We're working out what goes in the blank. Best current lead: it's a three-letter folder name, probably lowercase.",
   "hypotheses": [
     {
@@ -9,7 +9,11 @@
       "confidence": 55,
       "best_guess": "Unknown — lowercase a–z, 3 chars (17,576 options)",
       "reasoning": "The comment shows exactly three underscores. 'frenchisland' itself is a folder, and the server answers a missing name with a clean 404 but an existing folder with a 301 redirect, even without the trailing slash. So one request per guess tells us the answer.",
-      "evidence": ["Server: 404 for missing names, 301 for folders (verified)", "No MultiViews: 'index' does not resolve to index.htm, so files would need their .htm extension", "All existing folder names on the site are lowercase"]
+      "evidence": [
+        "Server: 404 for missing names, 301 for folders (verified)",
+        "No MultiViews: 'index' does not resolve to index.htm, so files would need their .htm extension",
+        "All existing folder names on the site are lowercase"
+      ]
     },
     {
       "id": "H2",
@@ -18,7 +22,10 @@
       "confidence": 30,
       "best_guess": "Each '...' on the page is where a found letter/word goes",
       "reasoning": "The page is titled 'Letterboxing French Island' and lists 15 caches, each with an envelope icon and '...' after it. That layout looks like a checklist where each box gives you a piece of the answer.",
-      "evidence": ["Page layout: 15 × (envelope icon, cache name, '...')", "All 15 boxes reportedly visited without an obvious clue — boxes may have been maintained/replaced since 2013"]
+      "evidence": [
+        "Page layout: 15 × (envelope icon, cache name, '...')",
+        "All 15 boxes reportedly visited without an obvious clue — boxes may have been maintained/replaced since 2013"
+      ]
     },
     {
       "id": "H3",
@@ -27,7 +34,9 @@
       "confidence": 3,
       "best_guess": "Red herring",
       "reasoning": "Geocaching hands out codes sequentially. All 15 codes fall inside a 24-code window, meaning they were created as one batch; other people's caches took the gaps. The page lists them alphabetically by cache name, which scrambles the endings. No designer chose these characters.",
-      "evidence": ["Codes decode to IDs 3064266–3064289: 15 of 24 consecutive IDs (verified)"]
+      "evidence": [
+        "Codes decode to IDs 3064266–3064289: 15 of 24 consecutive IDs (verified)"
+      ]
     },
     {
       "id": "H4",
@@ -36,7 +45,11 @@
       "confidence": 2,
       "best_guess": "Nothing there",
       "reasoning": "The image holds normal camera data only: Canon EOS 6D, taken 8 Sep 2013, a copyright tag with the site URL. There is no data after the end of the image, and the envelope GIF is clean too. 'GC3QMD' written on the box is just the shared code prefix of the series.",
-      "evidence": ["EXIF/XMP inspected", "0 bytes after JPEG end marker", "0 bytes after GIF trailer"]
+      "evidence": [
+        "EXIF/XMP inspected",
+        "0 bytes after JPEG end marker",
+        "0 bytes after GIF trailer"
+      ]
     },
     {
       "id": "H5",
@@ -45,7 +58,9 @@
       "confidence": 1,
       "best_guess": "Not archived",
       "reasoning": "The Wayback Machine has hundreds of nightcaching.org URLs, but nothing under /frenchisland/ at all.",
-      "evidence": ["Wayback CDX index searched for nightcaching.org/* and teamguzbach.org/*"]
+      "evidence": [
+        "Wayback CDX index searched for nightcaching.org/* and teamguzbach.org/*"
+      ]
     },
     {
       "id": "H6",
@@ -54,7 +69,10 @@
       "confidence": 40,
       "best_guess": "Worth double-checking",
       "reasoning": "1789 (GC2YQBW) is shown as owned by 'Marianne', while the French Island series is by the nightcaching.org team. Its code also dates it about a year before the GC3QMD series existed. The listing may have been updated to point here, or the HTML comment may be the finale of the letterbox series rather than of 1789.",
-      "evidence": ["GC2YQBW → ID 2322332; GC3QMD* → ~3064270 (later)", "Listing is Premium-only; we can't read it from here"]
+      "evidence": [
+        "GC2YQBW → ID 2322332; GC3QMD* → ~3064270 (later)",
+        "Listing is Premium-only; we can't read it from here"
+      ]
     },
     {
       "id": "H7",
@@ -63,7 +81,9 @@
       "confidence": 20,
       "best_guess": "Needs the private key, which is presumably on the hidden page",
       "reasoning": "RSA-4096 can't be cracked, so the only way in is finding the key or passphrase. That points back to H1/H2.",
-      "evidence": ["Key ID 5FD302EC195A81F9 not found on public keyservers (earlier work)"]
+      "evidence": [
+        "Key ID 5FD302EC195A81F9 not found on public keyservers (earlier work)"
+      ]
     }
   ],
   "experiments": [
@@ -71,9 +91,13 @@
       "id": "E1",
       "title": "Brute-force lowercase 3-letter folder names",
       "hypothesis": "H1",
-      "status": "queued",
+      "status": "running",
       "detail": "aaa → zzz, 1 request/second (~5 hours). Stops on any non-404. Waiting for the go-ahead before running against the owner's server.",
-      "progress": {"done": 0, "total": 17576, "last": null},
+      "progress": {
+        "done": 0,
+        "total": 17576,
+        "last": null
+      },
       "result": null
     },
     {
@@ -118,10 +142,29 @@
     }
   ],
   "log": [
-    {"t": "2026-11-29T13:20:00+11:00", "msg": "Fetched the French Island page. Hidden comment confirmed."},
-    {"t": "2026-11-29T13:30:00+11:00", "msg": "Probed server behaviour: 404 for missing names, 301 for folders. Hand guesses all 404."},
-    {"t": "2026-11-29T13:40:00+11:00", "msg": "Wayback Machine has never archived /frenchisland/."},
-    {"t": "2026-11-29T14:20:00+11:00", "msg": "Header image is clean. GC codes confirmed to be a sequential batch."},
-    {"t": "2026-11-29T14:30:00+11:00", "msg": "Workbench page published."}
+    {
+      "t": "2026-11-29T13:20:00+11:00",
+      "msg": "Fetched the French Island page. Hidden comment confirmed."
+    },
+    {
+      "t": "2026-11-29T13:30:00+11:00",
+      "msg": "Probed server behaviour: 404 for missing names, 301 for folders. Hand guesses all 404."
+    },
+    {
+      "t": "2026-11-29T13:40:00+11:00",
+      "msg": "Wayback Machine has never archived /frenchisland/."
+    },
+    {
+      "t": "2026-11-29T14:20:00+11:00",
+      "msg": "Header image is clean. GC codes confirmed to be a sequential batch."
+    },
+    {
+      "t": "2026-11-29T14:30:00+11:00",
+      "msg": "Workbench page published."
+    },
+    {
+      "t": "2026-11-29T13:43:05+11:00",
+      "msg": "E1 started/resumed at #0."
+    }
   ]
 }

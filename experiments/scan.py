@@ -1,6 +1,6 @@
 """E1: polite scan of http://nightcaching.org/frenchisland/<xyz>.
 
-- One request per second, aaa..zzz (lowercase) by default.
+- Five requests per second, aaa..zzz (lowercase) by default.
 - 404 = miss. Anything else (200, 301, 403...) is recorded and the scan stops.
 - Stops immediately on 429 / 5xx / connection trouble.
 - Progress is saved, so a restart resumes where it left off.
@@ -9,6 +9,7 @@
 
 Usage:  python experiments/scan.py [--alphabet lower|upper|digits] [--no-push]
 """
+from concurrent.futures import ThreadPoolExecutor
 import argparse, itertools, json, string, subprocess, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -16,8 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "data" / "state.json"
 BASE = "http://nightcaching.org/frenchisland/"
-DELAY = 1.0
-PUSH_EVERY = 15 * 60
+RATE = 5  # requests per second (5 in parallel, then wait out the second)
+PUSH_EVERY = 5 * 60
 AEST = timezone(timedelta(hours=11))
 ALPHABETS = {"lower": string.ascii_lowercase, "upper": string.ascii_uppercase, "digits": string.digits}
 
@@ -93,38 +94,44 @@ def main():
 
     last_push = time.time()
     hits = []
-    for i in range(start, len(combos)):
-        sfx = combos[i]
+    def safe(sfx):
         try:
-            code, loc = check(BASE + sfx)
-        except Exception as ex:  # network trouble: stop, keep progress
-            code, loc = None, str(ex)
-        print(f"{i+1}/{len(combos)} {sfx} {code}", flush=True)
+            return check(BASE + sfx)
+        except Exception as ex:  # network trouble
+            return None, str(ex)
 
-        if code is None or code == 429 or code >= 500:
-            s = load(); e = exp(s, a.exp)
-            e["status"] = "queued"; e["progress"].update(done=i, last=sfx)
-            s["log"].append({"t": now(), "msg": f"{a.exp} paused at '{sfx}': {code or loc}. Will resume later."})
-            save(s); push(f"{a.exp}: paused", do_push)
-            return 2
+    pool = ThreadPoolExecutor(RATE)
+    for b in range(start, len(combos), RATE):
+        t0 = time.time()
+        batch = combos[b:b + RATE]
+        for k, (code, loc) in enumerate(pool.map(safe, batch)):
+            i, sfx = b + k, batch[k]
+            print(f"{i+1}/{len(combos)} {sfx} {code}", flush=True)
 
-        if code != 404:
-            hits.append(f"{sfx} → HTTP {code} {loc}".strip())
-            s = load(); e = exp(s, a.exp)
-            e["status"] = "done"; e["progress"].update(done=i + 1, last=sfx)
-            e["result"] = "HIT: " + BASE + sfx + f" (HTTP {code}{' → ' + loc if loc else ''})"
-            s["log"].append({"t": now(), "msg": f"🎯 {a.exp} found something: {BASE}{sfx} (HTTP {code})"})
-            save(s); push(f"{a.exp}: HIT {sfx}", do_push)
-            return 0
+            if code is None or code == 429 or code >= 500:
+                s = load(); e = exp(s, a.exp)
+                e["status"] = "queued"; e["progress"].update(done=i, last=sfx)
+                s["log"].append({"t": now(), "msg": f"{a.exp} paused at '{sfx}': {code or loc}. Will resume later."})
+                save(s); push(f"{a.exp}: paused", do_push)
+                return 2
 
-        if time.time() - last_push > PUSH_EVERY:
-            s = load(); e = exp(s, a.exp)
-            e["progress"].update(done=i + 1, last=sfx)
-            save(s); push(f"{a.exp}: progress {i+1}", do_push)
-            last_push = time.time()
-        elif (i + 1) % 50 == 0:
-            s = load(); exp(s, a.exp)["progress"].update(done=i + 1, last=sfx); save(s)
-        time.sleep(DELAY)
+            if code != 404:
+                hits.append(f"{sfx} → HTTP {code} {loc}".strip())
+                s = load(); e = exp(s, a.exp)
+                e["status"] = "done"; e["progress"].update(done=i + 1, last=sfx)
+                e["result"] = "HIT: " + BASE + sfx + f" (HTTP {code}{' → ' + loc if loc else ''})"
+                s["log"].append({"t": now(), "msg": f"🎯 {a.exp} found something: {BASE}{sfx} (HTTP {code})"})
+                save(s); push(f"{a.exp}: HIT {sfx}", do_push)
+                return 0
+
+            if time.time() - last_push > PUSH_EVERY:
+                s = load(); e = exp(s, a.exp)
+                e["progress"].update(done=i + 1, last=sfx)
+                save(s); push(f"{a.exp}: progress {i+1}", do_push)
+                last_push = time.time()
+            elif (i + 1) % 50 == 0:
+                s = load(); exp(s, a.exp)["progress"].update(done=i + 1, last=sfx); save(s)
+        time.sleep(max(0, 1 - (time.time() - t0)))
 
     s = load(); e = exp(s, a.exp)
     e["status"] = "done"; e["progress"].update(done=len(combos), last=combos[-1])

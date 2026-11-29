@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T14:43:12+11:00",
+  "updated": "2026-11-29T14:48:15+11:00",
   "summary": "The French Island page hides an HTML comment pointing to http://nightcaching.org/frenchisland/___ . We're working out what goes in the blank. Best current lead: it's a three-letter folder name, probably lowercase.",
   "hypotheses": [
     {
@@ -94,9 +94,9 @@
       "status": "running",
       "detail": "aaa → zzz, 5 requests/second (~1 hour). Stops on any non-404.",
       "progress": {
-        "done": 7371,
+        "done": 8862,
         "total": 17576,
-        "last": "kxm"
+        "last": "ncv"
       },
       "result": null
     },

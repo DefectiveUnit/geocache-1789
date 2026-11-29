@@ -1,28 +1,29 @@
 {
-  "updated": "2026-11-29T17:56:10+11:00",
-  "summary": "Every lowercase 3-letter name is ruled out, as folders and as .htm pages. Uppercase is running now. Next: a themed word list, then every 3- and 4-digit number.",
+  "updated": "2026-11-29T17:56:24+11:00",
+  "summary": "Brute force is now exhausted for the cheap options. Every 3-letter name (lower and upper case, folder and .htm), ~95 themed words, and every 3- and 4-digit number returned 404. The answer most likely comes from the letterboxes themselves or from the 1789 listing, which needs a geocaching.com login or a hint from the owner.",
   "hypotheses": [
     {
       "id": "H1",
       "title": "The blank is a 3-character folder name",
-      "status": "testing",
-      "confidence": 25,
-      "best_guess": "Not lowercase a–z. Next: lowercase + .htm, then UPPERCASE, then digits",
+      "status": "unlikely",
+      "confidence": 8,
+      "best_guess": "Ruled out for all-lowercase and all-uppercase, folders and .htm. Only mixed case or letter+digit mixes remain.",
       "reasoning": "The comment shows exactly three underscores. 'frenchisland' itself is a folder, and the server answers a missing name with a clean 404 but an existing folder with a 301 redirect, even without the trailing slash. So one request per guess tells us the answer.",
       "evidence": [
         "Server: 404 for missing names, 301 for folders (verified)",
         "No MultiViews: 'index' does not resolve to index.htm, so files would need their .htm extension",
         "All existing folder names on the site are lowercase",
         "E1: all 17,576 lowercase names (aaa–zzz) returned 404",
-        "E7: all 17,576 lowercase .htm pages returned 404"
+        "E7: all 17,576 lowercase .htm pages returned 404",
+        "E8: all 17,576 UPPERCASE names returned 404"
       ]
     },
     {
       "id": "H2",
       "title": "The blank is spelled by things collected from the 15 letterboxes",
-      "status": "open",
-      "confidence": 40,
-      "best_guess": "Each '...' on the page is where a found letter/word goes",
+      "status": "testing",
+      "confidence": 55,
+      "best_guess": "Most likely route now: what was inside the 15 letterboxes, from logs, photos or the owner",
       "reasoning": "The page is titled 'Letterboxing French Island' and lists 15 caches, each with an envelope icon and '...' after it. That layout looks like a checklist where each box gives you a piece of the answer.",
       "evidence": [
         "Page layout: 15 × (envelope icon, cache name, '...')",
@@ -91,22 +92,25 @@
       "id": "H8",
       "title": "The blank is a word or name, not exactly 3 characters",
       "status": "testing",
-      "confidence": 30,
-      "best_guess": "Something themed: a cache name, a French Island place, a 1789 word",
+      "confidence": 20,
+      "best_guess": "None of the ~95 themed words hit. The answer is probably something you only get by solving the puzzle.",
       "reasoning": "Three underscores may just mean 'fill this in'. All 3-letter lowercase options are now dead, which makes this more likely.",
       "evidence": [
         "The owner doesn't prune: 2004 pages still load, so a deleted page is unlikely",
-        "Sibling files guessed by hand (header_FI.jpg, letter_red.gif, key.asc, bastille/ …): all 404"
+        "Sibling files guessed by hand (header_FI.jpg, letter_red.gif, key.asc, bastille/ …): all 404",
+        "E9: 186 word and .htm variants, all 404"
       ]
     },
     {
       "id": "H9",
       "title": "The blank is a number",
-      "status": "testing",
-      "confidence": 15,
-      "best_guess": "3 or 4 digits: part of a coordinate, a year or a count",
+      "status": "unlikely",
+      "confidence": 4,
+      "best_guess": "No 3- or 4-digit number exists",
       "reasoning": "Puzzle-makers often hide a number, and 1789 itself is one. Cheap to test exhaustively.",
-      "evidence": []
+      "evidence": [
+        "E10/E11: 000–999 and 0000–9999, all 404"
+      ]
     },
     {
       "id": "H10",
@@ -324,6 +328,10 @@
     {
       "t": "2026-11-29T17:56:10+11:00",
       "msg": "E11 finished with no hits."
+    },
+    {
+      "t": "2026-11-29T17:56:24+11:00",
+      "msg": "E8–E11 all finished with no hits. Remaining leads need a human: letterbox logs/photos, the 1789 listing, or asking the owner."
     }
   ]
 }

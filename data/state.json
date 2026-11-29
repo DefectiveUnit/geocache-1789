@@ -1,19 +1,20 @@
 {
-  "updated": "2026-11-29T16:33:11+11:00",
-  "summary": "Lowercase three-letter folder names are ruled out: all 17,576 returned 404. Now trying the same names as .htm pages (the site's own page style), then uppercase.",
+  "updated": "2026-11-29T16:33:45+11:00",
+  "summary": "Every lowercase 3-letter name is ruled out, as folders and as .htm pages. Uppercase is running now. Next: a themed word list, then every 3- and 4-digit number.",
   "hypotheses": [
     {
       "id": "H1",
       "title": "The blank is a 3-character folder name",
       "status": "testing",
-      "confidence": 35,
+      "confidence": 25,
       "best_guess": "Not lowercase a–z. Next: lowercase + .htm, then UPPERCASE, then digits",
       "reasoning": "The comment shows exactly three underscores. 'frenchisland' itself is a folder, and the server answers a missing name with a clean 404 but an existing folder with a 301 redirect, even without the trailing slash. So one request per guess tells us the answer.",
       "evidence": [
         "Server: 404 for missing names, 301 for folders (verified)",
         "No MultiViews: 'index' does not resolve to index.htm, so files would need their .htm extension",
         "All existing folder names on the site are lowercase",
-        "E1: all 17,576 lowercase names (aaa–zzz) returned 404"
+        "E1: all 17,576 lowercase names (aaa–zzz) returned 404",
+        "E7: all 17,576 lowercase .htm pages returned 404"
       ]
     },
     {
@@ -84,6 +85,38 @@
       "reasoning": "RSA-4096 can't be cracked, so the only way in is finding the key or passphrase. That points back to H1/H2.",
       "evidence": [
         "Key ID 5FD302EC195A81F9 not found on public keyservers (earlier work)"
+      ]
+    },
+    {
+      "id": "H8",
+      "title": "The blank is a word or name, not exactly 3 characters",
+      "status": "testing",
+      "confidence": 30,
+      "best_guess": "Something themed: a cache name, a French Island place, a 1789 word",
+      "reasoning": "Three underscores may just mean 'fill this in'. All 3-letter lowercase options are now dead, which makes this more likely.",
+      "evidence": [
+        "The owner doesn't prune: 2004 pages still load, so a deleted page is unlikely",
+        "Sibling files guessed by hand (header_FI.jpg, letter_red.gif, key.asc, bastille/ …): all 404"
+      ]
+    },
+    {
+      "id": "H9",
+      "title": "The blank is a number",
+      "status": "testing",
+      "confidence": 15,
+      "best_guess": "3 or 4 digits: part of a coordinate, a year or a count",
+      "reasoning": "Puzzle-makers often hide a number, and 1789 itself is one. Cheap to test exhaustively.",
+      "evidence": []
+    },
+    {
+      "id": "H10",
+      "title": "The hidden page is password-protected",
+      "status": "open",
+      "confidence": 20,
+      "best_guess": "The letterbox letters could be the password, not the URL",
+      "reasoning": "nightcaching.org/osl/briefing_1/ returns 401 (password required), so the owner does protect puzzle content. Our scans flag a 401 as a hit, so a protected folder wouldn't be missed.",
+      "evidence": [
+        "osl/briefing_1/ → HTTP 401"
       ]
     }
   ],
@@ -163,13 +196,52 @@
       "status": "running",
       "detail": "AAA → ZZZ, 5 requests/second (~1 hour). The server is case-sensitive.",
       "progress": {
-        "done": 4466,
+        "done": 4600,
         "total": 17576,
-        "last": "GPT"
+        "last": "GUX"
       },
       "result": null,
       "ext": "",
       "alphabet": "upper"
+    },
+    {
+      "id": "E9",
+      "title": "Themed word list (~95 words, bare and .htm)",
+      "hypothesis": "H8",
+      "status": "queued",
+      "detail": "Cache names, French Island places, 1789 and revolution words, puzzle and letterbox words, owner and team names. Runs after E8.",
+      "progress": {
+        "done": 0,
+        "total": 190,
+        "last": null
+      },
+      "result": null
+    },
+    {
+      "id": "E10",
+      "title": "Every 3-digit number 000–999",
+      "hypothesis": "H9",
+      "status": "queued",
+      "detail": "Runs after E9. About 3 minutes.",
+      "progress": {
+        "done": 0,
+        "total": 1000,
+        "last": null
+      },
+      "result": null
+    },
+    {
+      "id": "E11",
+      "title": "Every 4-digit number 0000–9999",
+      "hypothesis": "H9",
+      "status": "queued",
+      "detail": "Runs after E10. About 35 minutes.",
+      "progress": {
+        "done": 0,
+        "total": 10000,
+        "last": null
+      },
+      "result": null
     }
   ],
   "log": [
@@ -220,6 +292,10 @@
     {
       "t": "2026-11-29T16:18:01+11:00",
       "msg": "E8 started/resumed at #0."
+    },
+    {
+      "t": "2026-11-29T16:33:45+11:00",
+      "msg": "E7 (.htm) finished with no hits. Added H8–H10 and queued E9–E11."
     }
   ]
 }

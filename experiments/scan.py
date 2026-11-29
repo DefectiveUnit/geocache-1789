@@ -75,10 +75,16 @@ def main():
     ap.add_argument("--exp", default="E1")
     ap.add_argument("--no-push", action="store_true")
     ap.add_argument("--ext", default="", help="suffix added to each name, e.g. .htm")
+    ap.add_argument("--length", type=int, default=3)
+    ap.add_argument("--wordlist", help="file of names; each is tried bare and with .htm")
     a = ap.parse_args()
     do_push = not a.no_push
 
-    combos = ["".join(t) for t in itertools.product(ALPHABETS[a.alphabet], repeat=3)]
+    if a.wordlist:
+        words = [w.strip() for w in (ROOT / a.wordlist).read_text(encoding="utf-8").splitlines() if w.strip() and not w.startswith("#")]
+        combos = list(dict.fromkeys(words + [w + ".htm" for w in words]))
+    else:
+        combos = ["".join(t) for t in itertools.product(ALPHABETS[a.alphabet], repeat=a.length)]
     s = load()
     e = exp(s, a.exp)
     start = e.get("progress", {}).get("done", 0)

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1789 Puzzle Workbench</title>
+<meta name="description" content="Live working on the French Island / 1789 geocache puzzle">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --ink:#1d1f24; --muted:#6a6f79; --line:#e3dfd6;
+  --accent:#b23a2e; --blue:#24477a;
+  --s-testing:#c07a00; --s-open:#24477a; --s-unlikely:#8a8f98; --s-ruled:#9aa0a6; --s-parked:#7a5aa6;
+  --s-done:#2f7d4f; --s-running:#c07a00; --s-queued:#24477a; --s-human:#b23a2e;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1115; --panel:#171a20; --ink:#e8e6e1; --muted:#9097a3; --line:#2a2f38;
+    --accent:#e0675a; --blue:#7fa3db; --s-open:#7fa3db; --s-queued:#7fa3db; --s-done:#5cbf86; --s-human:#e0675a; --s-parked:#a58bd0; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:32px 16px 64px}
+header .flag{display:flex;height:6px;width:72px;border-radius:2px;overflow:hidden;margin-bottom:14px}
+header .flag i{flex:1}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 18px}
+.comment{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px;overflow-x:auto;white-space:nowrap}
+.summary{margin:16px 0 0;font-size:16px}
+.meta{color:var(--muted);font-size:13px;margin-top:8px;font-family:"IBM Plex Mono",monospace}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:40px 0 12px;font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:10px}
+.card.dim{opacity:.62}
+.row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.id{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);min-width:24px}
+.title{font-weight:600;flex:1;min-width:200px}
+.pill{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.bar{height:4px;background:var(--line);border-radius:2px;margin:10px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.guess{font-size:14px}.guess b{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-right:6px}
+details{margin-top:6px;font-size:14px;color:var(--muted)}
+details summary{cursor:pointer;font-size:13px}
+details ul{margin:6px 0 0;padding-left:18px}
+.res{font-size:14px;margin-top:6px}
+.res b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:6px}
+.det{font-size:14px;color:var(--muted);margin-top:4px}
+.prog{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.log{font-family:"IBM Plex Mono",monospace;font-size:13px;border-left:2px solid var(--line);padding-left:14px}
+.log div{margin-bottom:6px}.log time{color:var(--muted);margin-right:10px}
+footer{margin-top:48px;color:var(--muted);font-size:13px}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="flag"><i style="background:#24477a"></i><i style="background:#f4f1ea"></i><i style="background:#b23a2e"></i></div>
+    <h1>1789: puzzle workbench</h1>
+    <p class="sub">Shared working on the French Island step of geocache <a href="https://coord.info/GC2YQBW">GC2YQBW</a>. This page updates as experiments run.</p>
+    <div class="comment">&lt;!-- Almost there. Now on to http://nightcaching.org/frenchisland/___ --&gt;</div>
+    <p class="summary" id="summary">Loading…</p>
+    <div class="meta" id="updated"></div>
+  </header>
+
+  <h2>Running &amp; queued experiments</h2>
+  <div id="active"></div>
+
+  <h2>Hypotheses</h2>
+  <div id="hyps"></div>
+
+  <h2>Finished experiments</h2>
+  <div id="done"></div>
+
+  <h2>Log</h2>
+  <div class="log" id="log"></div>
+
+  <footer>Raw data: <a href="data/state.json">state.json</a> · Scripts in <a href="https://github.com/DefectiveUnit/geocache-1789/tree/main/experiments">/experiments</a></footer>
+</div>
+<script>
+const SC={testing:'--s-testing',open:'--s-open',unlikely:'--s-unlikely','ruled-out':'--s-ruled',parked:'--s-parked',done:'--s-done',running:'--s-running',queued:'--s-queued','needs-human':'--s-human',found:'--s-done',failed:'--s-ruled'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pill=s=>`<span class="pill" style="color:var(${SC[s]||'--muted'})">${esc(s.replace('-',' '))}</span>`;
+const fmt=t=>new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function exp(e){
+  const p=e.progress, pct=p?Math.round(100*p.done/p.total):null;
+  return `<div class="card"><div class="row"><span class="id">${e.id}</span><span class="title">${esc(e.title)}</span><span class="id">tests ${esc(e.hypothesis)}</span>${pill(e.status)}</div>
+  <div class="det">${esc(e.detail)}</div>
+  ${p?`<div class="bar"><i style="width:${pct}%"></i></div><div class="prog">${p.done.toLocaleString()} / ${p.total.toLocaleString()} (${pct}%)${p.last?` · last tried: ${esc(p.last)}`:''}</div>`:''}
+  ${e.result?`<div class="res"><b>Result</b>${esc(e.result)}</div>`:''}</div>`;
+}
+async function load(){
+  const s=await (await fetch('data/state.json?'+Date.now())).json();
+  document.getElementById('summary').textContent=s.summary;
+  document.getElementById('updated').textContent='Last updated '+fmt(s.updated);
+  const order={testing:0,open:1,parked:2,unlikely:3,'ruled-out':4};
+  document.getElementById('hyps').innerHTML=[...s.hypotheses].sort((a,b)=>(order[a.status]??9)-(order[b.status]??9)||b.confidence-a.confidence).map(h=>`
+   <div class="card ${['ruled-out','unlikely'].includes(h.status)?'dim':''}"><div class="row"><span class="id">${h.id}</span><span class="title">${esc(h.title)}</span>${pill(h.status)}</div>
+   <div class="bar" title="confidence"><i style="width:${h.confidence}%"></i></div>
+   <div class="guess"><b>Best guess</b>${esc(h.best_guess)} <span class="prog">· ${h.confidence}% confidence</span></div>
+   <details><summary>Reasoning &amp; evidence</summary><p>${esc(h.reasoning)}</p><ul>${h.evidence.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details></div>`).join('');
+  const act=s.experiments.filter(e=>['running','queued','needs-human'].includes(e.status));
+  document.getElementById('active').innerHTML=act.map(exp).join('')||'<div class="det">Nothing running right now.</div>';
+  document.getElementById('done').innerHTML=s.experiments.filter(e=>!act.includes(e)).map(exp).join('');
+  document.getElementById('log').innerHTML=[...s.log].reverse().map(l=>`<div><time>${fmt(l.t)}</time>${esc(l.msg)}</div>`).join('');
+}
+load().catch(e=>document.getElementById('summary').textContent='Could not load state.json: '+e);
+setInterval(()=>load().catch(()=>{}),120000);
+</script>
+</body>
+</html>

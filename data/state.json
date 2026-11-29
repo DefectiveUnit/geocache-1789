@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T14:21:49+11:00",
+  "updated": "2026-11-29T14:22:59+11:00",
   "summary": "The French Island page hides an HTML comment pointing to http://nightcaching.org/frenchisland/___ . We're working out what goes in the blank. Best current lead: it's a three-letter folder name, probably lowercase.",
   "hypotheses": [
     {
@@ -92,7 +92,7 @@
       "title": "Brute-force lowercase 3-letter folder names",
       "hypothesis": "H1",
       "status": "running",
-      "detail": "aaa → zzz, 5 requests/second (~1 hour). Stops on any non-404. Waiting for the go-ahead before running against the owner's server.",
+      "detail": "aaa → zzz, 5 requests/second (~1 hour). Stops on any non-404.",
       "progress": {
         "done": 1400,
         "total": 17576,
@@ -165,6 +165,10 @@
     {
       "t": "2026-11-29T13:43:05+11:00",
       "msg": "E1 started/resumed at #0."
+    },
+    {
+      "t": "2026-11-29T14:22:59+11:00",
+      "msg": "E1 started/resumed at #1400."
     }
   ]
 }

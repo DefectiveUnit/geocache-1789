@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T16:14:02+11:00",
+  "updated": "2026-11-29T16:17:57+11:00",
   "summary": "Lowercase three-letter folder names are ruled out: all 17,576 returned 404. Now trying the same names as .htm pages (the site's own page style), then uppercase.",
   "hypotheses": [
     {
@@ -145,14 +145,14 @@
       "id": "E7",
       "title": "Lowercase 3-letter pages ending in .htm",
       "hypothesis": "H1",
-      "status": "running",
+      "status": "done",
       "detail": "aaa.htm → zzz.htm, 5 requests/second (~1 hour). Every page on this site uses .htm, and the server doesn't add extensions for you.",
       "progress": {
-        "done": 16426,
+        "done": 17576,
         "total": 17576,
-        "last": "yht"
+        "last": "zzz"
       },
-      "result": null,
+      "result": "No hits in all 17,576 combinations.",
       "ext": ".htm",
       "alphabet": "lower"
     },
@@ -212,6 +212,10 @@
     {
       "t": "2026-11-29T15:18:25+11:00",
       "msg": "E7 started/resumed at #0."
+    },
+    {
+      "t": "2026-11-29T16:17:57+11:00",
+      "msg": "E7 finished with no hits."
     }
   ]
 }

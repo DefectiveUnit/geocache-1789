@@ -7,7 +7,7 @@
 - Every PUSH_EVERY seconds it updates data/state.json and pushes to GitHub,
   so the public page shows progress.
 
-Usage:  python experiments/scan.py [--alphabet lower|upper|digits] [--no-push]
+Usage:  python experiments/scan.py --exp E7 [--alphabet lower|upper|digits] [--ext .htm] [--no-push]
 """
 from concurrent.futures import ThreadPoolExecutor
 import argparse, itertools, json, string, subprocess, sys, time, urllib.error, urllib.request
@@ -74,6 +74,7 @@ def main():
     ap.add_argument("--alphabet", default="lower", choices=ALPHABETS)
     ap.add_argument("--exp", default="E1")
     ap.add_argument("--no-push", action="store_true")
+    ap.add_argument("--ext", default="", help="suffix added to each name, e.g. .htm")
     a = ap.parse_args()
     do_push = not a.no_push
 
@@ -96,7 +97,7 @@ def main():
     hits = []
     def safe(sfx):
         try:
-            return check(BASE + sfx)
+            return check(BASE + sfx + a.ext)
         except Exception as ex:  # network trouble
             return None, str(ex)
 
@@ -119,8 +120,8 @@ def main():
                 hits.append(f"{sfx} → HTTP {code} {loc}".strip())
                 s = load(); e = exp(s, a.exp)
                 e["status"] = "done"; e["progress"].update(done=i + 1, last=sfx)
-                e["result"] = "HIT: " + BASE + sfx + f" (HTTP {code}{' → ' + loc if loc else ''})"
-                s["log"].append({"t": now(), "msg": f"🎯 {a.exp} found something: {BASE}{sfx} (HTTP {code})"})
+                e["result"] = "HIT: " + BASE + sfx + a.ext + f" (HTTP {code}{' → ' + loc if loc else ''})"
+                s["log"].append({"t": now(), "msg": f"🎯 {a.exp} found something: {BASE}{sfx}{a.ext} (HTTP {code})"})
                 save(s); push(f"{a.exp}: HIT {sfx}", do_push)
                 return 0
 

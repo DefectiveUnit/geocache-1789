@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T17:18:00+11:00",
+  "updated": "2026-11-29T17:18:42+11:00",
   "summary": "Every lowercase 3-letter name is ruled out, as folders and as .htm pages. Uppercase is running now. Next: a themed word list, then every 3- and 4-digit number.",
   "hypotheses": [
     {
@@ -208,14 +208,14 @@
       "id": "E9",
       "title": "Themed word list (~95 words, bare and .htm)",
       "hypothesis": "H8",
-      "status": "running",
+      "status": "done",
       "detail": "Cache names, French Island places, 1789 and revolution words, puzzle and letterbox words, owner and team names. Runs after E8.",
       "progress": {
-        "done": 0,
+        "done": 186,
         "total": 186,
-        "last": null
+        "last": "marianne.htm"
       },
-      "result": null
+      "result": "No hits in all 186 combinations."
     },
     {
       "id": "E10",
@@ -304,6 +304,10 @@
     {
       "t": "2026-11-29T17:18:00+11:00",
       "msg": "E9 started/resumed at #0."
+    },
+    {
+      "t": "2026-11-29T17:18:42+11:00",
+      "msg": "E9 finished with no hits."
     }
   ]
 }

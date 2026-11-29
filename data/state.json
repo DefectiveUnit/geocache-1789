@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T17:52:32+11:00",
+  "updated": "2026-11-29T17:56:10+11:00",
   "summary": "Every lowercase 3-letter name is ruled out, as folders and as .htm pages. Uppercase is running now. Next: a themed word list, then every 3- and 4-digit number.",
   "hypotheses": [
     {
@@ -234,14 +234,14 @@
       "id": "E11",
       "title": "Every 4-digit number 0000–9999",
       "hypothesis": "H9",
-      "status": "running",
+      "status": "done",
       "detail": "Runs after E10. About 35 minutes.",
       "progress": {
-        "done": 8936,
+        "done": 10000,
         "total": 10000,
-        "last": "8935"
+        "last": "9999"
       },
-      "result": null
+      "result": "No hits in all 10,000 combinations."
     }
   ],
   "log": [
@@ -320,6 +320,10 @@
     {
       "t": "2026-11-29T17:22:14+11:00",
       "msg": "E11 started/resumed at #0."
+    },
+    {
+      "t": "2026-11-29T17:56:10+11:00",
+      "msg": "E11 finished with no hits."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T16:17:57+11:00",
+  "updated": "2026-11-29T16:18:01+11:00",
   "summary": "Lowercase three-letter folder names are ruled out: all 17,576 returned 404. Now trying the same names as .htm pages (the site's own page style), then uppercase.",
   "hypotheses": [
     {
@@ -160,7 +160,7 @@
       "id": "E8",
       "title": "Uppercase 3-letter folder names",
       "hypothesis": "H1",
-      "status": "queued",
+      "status": "running",
       "detail": "AAA → ZZZ, 5 requests/second (~1 hour). The server is case-sensitive.",
       "progress": {
         "done": 0,
@@ -216,6 +216,10 @@
     {
       "t": "2026-11-29T16:17:57+11:00",
       "msg": "E7 finished with no hits."
+    },
+    {
+      "t": "2026-11-29T16:18:01+11:00",
+      "msg": "E8 started/resumed at #0."
     }
   ]
 }
